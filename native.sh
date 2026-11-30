@@ -39,7 +39,7 @@ if ! "$cli" --device "$device" test -e EXPECT_TEXT="$EXPECT_TEXT" "$root/ready.y
 xcrun simctl io "$device" recordVideo --codec=hevc capture.mov >rec.log 2>&1 &
 rec=$!
 sleep 1
-if ! "$cli" --device "$device" test "$root/gestures.yaml" >gesture.log 2>&1; then echo "Gesture flow failed"; exit 5; fi
+if ! "$cli" --device "$device" test -e TAP_TEXT="${TAP_TEXT:-a^}" "$root/gestures.yaml" >gesture.log 2>&1; then echo "Gesture flow failed"; exit 5; fi
 sleep 1
 kill -INT "$rec"; wait "$rec"; rec=""
 command -v ffmpeg >/dev/null || brew install ffmpeg

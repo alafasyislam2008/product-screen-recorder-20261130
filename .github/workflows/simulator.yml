@@ -13,6 +13,7 @@ jobs:
         env:
           PRODUCT_URL: ${{ secrets.PRODUCT_URL }}
           EXPECT_TEXT: ${{ secrets.EXPECT_TEXT }}
+          TAP_TEXT: ${{ secrets.TAP_TEXT }}
           RECIPIENT_CERT: ${{ secrets.RECIPIENT_CERT }}
           MAESTRO_CLI_NO_ANALYTICS: '1'
         run: bash native.sh
