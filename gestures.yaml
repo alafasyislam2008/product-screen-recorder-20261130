@@ -1,0 +1,14 @@
+appId: com.apple.mobilesafari
+---
+- swipe:
+    start: 52%, 74%
+    end: 51%, 35%
+    duration: 720
+- swipe:
+    start: 48%, 76%
+    end: 50%, 32%
+    duration: 950
+- swipe:
+    start: 49%, 34%
+    end: 50%, 63%
+    duration: 650

@@ -1,0 +1,24 @@
+name: Safari screen recording
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  record:
+    if: github.event.repository.visibility == 'public' || github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record and seal video
+        env:
+          PRODUCT_URL: ${{ secrets.PRODUCT_URL }}
+          EXPECT_TEXT: ${{ secrets.EXPECT_TEXT }}
+          RECIPIENT_CERT: ${{ secrets.RECIPIENT_CERT }}
+          MAESTRO_CLI_NO_ANALYTICS: '1'
+        run: bash native.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-recording
+          path: sealed/recording.p7m
+          retention-days: 1
+          if-no-files-found: error

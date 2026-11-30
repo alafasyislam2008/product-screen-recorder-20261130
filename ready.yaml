@@ -1,0 +1,11 @@
+appId: com.apple.mobilesafari
+---
+- tapOn:
+    text: "Continue"
+    optional: true
+- tapOn:
+    text: "Not Now"
+    optional: true
+- extendedWaitUntil:
+    visible: "${EXPECT_TEXT}"
+    timeout: 45000
